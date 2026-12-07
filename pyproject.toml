@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gll-dll-parser"
+version = "0.1.0"
+description = "Pure-Python AFMG EASE GLL (v3-v6) binary parser, static PE/.NET speaker DLL inspector, and float64 multi-way 3D balloon acoustic engine"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "CJ Vana" }]
+keywords = [
+    "acoustics",
+    "loudspeaker",
+    "ease",
+    "gll",
+    "directivity",
+    "balloon",
+    "iir",
+    "fir",
+    "pe",
+    "dotnet",
+    "ecma-335",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+gll-dll-parse = "gll_dll_parser.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cj-vana/gll-dll-parser"
+Repository = "https://github.com/cj-vana/gll-dll-parser"
+Issues = "https://github.com/cj-vana/gll-dll-parser/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gll_dll_parser = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

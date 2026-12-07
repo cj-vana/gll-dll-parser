@@ -1,0 +1,39 @@
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit third-party loudspeaker binaries or proprietary datasets
+*.gll
+*.GLL
+*.dll
+*.DLL
+*.exe
+*.EXE
+*.author
+*.npz
+*.png
+*.jpg
+*.jpeg

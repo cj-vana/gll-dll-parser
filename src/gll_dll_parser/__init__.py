@@ -1,0 +1,107 @@
+"""gll-dll-parser: Pure-Python AFMG EASE GLL (v3-v6) binary parser, static PE/.NET
+DLL inspector, and float64 multi-way 3D balloon acoustic reconstruction engine.
+"""
+
+from __future__ import annotations
+
+from .acoustic_engine import (
+    AFMG_HIGHRES_241_HZ,
+    STANDARD_120_HZ,
+    check_physical_sanity,
+    evaluate_filter_bank,
+    evaluate_filter_stage,
+    evaluate_fir_data,
+    evaluate_iir_function,
+    evaluate_iir_params,
+    evaluate_log_spectrum,
+    local_vec_to_par_mer,
+    reconstruct_raw_gll_box,
+    resample_log_complex,
+    sample_balloon_bilinear,
+    select_primary_input_config,
+    source_local_orientation_matrix,
+)
+from .egll_parser import (
+    BalloonData,
+    BoxInput,
+    BoxInputConfig,
+    BoxSourcePlacement,
+    BoxType,
+    ByteReader,
+    EmbeddedFile,
+    FIRData,
+    FilterBank,
+    FilterDefinition,
+    FilterGroup,
+    FilterStage,
+    IIRParams,
+    LEVEL_SCALE,
+    LogSpectrumDef,
+    PHASE_SCALE,
+    ParsedGLL,
+    ResolutionDescriptor,
+    SourceDefinition,
+    TransferFunction,
+    calculate_egll_checksum,
+    decompress_bit_array,
+    parse_gll_bytes,
+    parse_gll_file,
+    verify_egll_checksum,
+)
+from .pe_dotnet_inspector import (
+    inspect_pe_bytes,
+    inspect_pe_file,
+    summarize_dll_report,
+)
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "__version__",
+    # egll_parser
+    "LEVEL_SCALE",
+    "PHASE_SCALE",
+    "ByteReader",
+    "LogSpectrumDef",
+    "TransferFunction",
+    "ResolutionDescriptor",
+    "BalloonData",
+    "SourceDefinition",
+    "BoxSourcePlacement",
+    "BoxInput",
+    "BoxInputConfig",
+    "BoxType",
+    "IIRParams",
+    "FIRData",
+    "FilterStage",
+    "FilterBank",
+    "FilterDefinition",
+    "FilterGroup",
+    "EmbeddedFile",
+    "ParsedGLL",
+    "calculate_egll_checksum",
+    "verify_egll_checksum",
+    "decompress_bit_array",
+    "parse_gll_bytes",
+    "parse_gll_file",
+    # acoustic_engine
+    "STANDARD_120_HZ",
+    "AFMG_HIGHRES_241_HZ",
+    "evaluate_iir_function",
+    "evaluate_iir_params",
+    "resample_log_complex",
+    "evaluate_fir_data",
+    "evaluate_log_spectrum",
+    "evaluate_filter_stage",
+    "evaluate_filter_bank",
+    "source_local_orientation_matrix",
+    "local_vec_to_par_mer",
+    "sample_balloon_bilinear",
+    "select_primary_input_config",
+    "reconstruct_raw_gll_box",
+    "check_physical_sanity",
+    # pe_dotnet_inspector
+    "inspect_pe_bytes",
+    "inspect_pe_file",
+    "summarize_dll_report",
+]
